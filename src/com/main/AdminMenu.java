@@ -139,7 +139,7 @@ public class AdminMenu {
 				adminFlag = false;
 				System.out.println();
 				System.out.println("========================================");
-				System.out.println("       Admin Portal Session Ended");
+				System.out.println("       admin Portal Session Ended");
 				System.out.println("        Thank You, Admin!");
 				System.out.println("========================================");
 				break;

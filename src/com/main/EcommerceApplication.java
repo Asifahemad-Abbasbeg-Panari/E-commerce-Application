@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import com.models.Product;
 import com.repository.ProductRepository;
+import com.util.InputUtil;
 
 /**
  * E-commerce Application Main Class
@@ -50,9 +51,9 @@ public class EcommerceApplication {
 			System.out.println("  2. Customer");
 			System.out.println("  3. Exit Application");
 			System.out.println("-----------------------------------------");
-			System.out.print("Enter your choice: ");
 
-			int ch = sc.nextInt();
+			int ch = InputUtil.getValidInteger(sc, "Enter your choice: ");
+
 			sc.nextLine();
 
 			switch (ch) {

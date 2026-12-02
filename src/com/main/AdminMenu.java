@@ -6,6 +6,7 @@ import com.exception.CustomerNotFoundException;
 import com.exception.ProductNotFoundException;
 import com.models.Product;
 import com.service.ProductService;
+import com.util.InputUtil;
 
 /**
  * AdminMenu Class
@@ -37,9 +38,8 @@ public class AdminMenu {
 			System.out.println("  7. View All Orders");
 			System.out.println("  8. Exit Admin Portal");
 			System.out.println("-------------------------------------------");
-			System.out.print("Enter your choice: ");
 
-			int adminCh = sc.nextInt();
+			int adminCh = InputUtil.getValidInteger(sc, "Enter your choice : ");
 
 			sc.nextLine();
 

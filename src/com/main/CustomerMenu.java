@@ -1,4 +1,3 @@
-
 package com.main;
 
 import java.util.Scanner;
@@ -9,6 +8,7 @@ import com.service.CartService;
 import com.service.CustomerService;
 import com.service.OrderService;
 import com.service.ProductService;
+import com.util.InputUtil;
 
 public class CustomerMenu {
 	private static int uniqueId = 1;
@@ -42,9 +42,9 @@ public class CustomerMenu {
 			System.out.println(" 10. Cancel Order");
 			System.out.println(" 11. Logout");
 			System.out.println("----------------------------------------------");
-			System.out.print("Enter your choice: ");
 
-			int customerCh = sc.nextInt();
+			int customerCh = InputUtil.getValidInteger(sc, "Enter Your choice : ");
+
 			sc.nextLine();
 
 			switch (customerCh) {
@@ -54,14 +54,11 @@ public class CustomerMenu {
 					break;
 				}
 
-				System.out.print("Enter Full Name       : ");
-				String name = sc.nextLine();
+				String name = InputUtil.getValidName(sc);
 
-				System.out.print("Enter Email Address   : ");
-				String email = sc.nextLine();
+				String email = InputUtil.getValidEmail(sc);
 
-				System.out.print("Enter Mobile Number   : ");
-				String mobile = sc.nextLine();
+				String mobile = InputUtil.getValidMobile(sc);
 
 				System.out.print("Enter Delivery Address: ");
 				String address = sc.nextLine();
@@ -88,11 +85,9 @@ public class CustomerMenu {
 					break;
 				}
 
-				System.out.print("Enter Your Name  : ");
-				String name = sc.nextLine();
+				String name = InputUtil.getValidName(sc);
 
-				System.out.print("Enter Email Address: ");
-				String email = sc.nextLine();
+				String email = InputUtil.getValidEmail(sc);
 
 				if (CustomerService.loginUser(email, name)) {
 
@@ -178,6 +173,8 @@ public class CustomerMenu {
 			case 11: {
 				customerFlag = false;
 				USER_LOGGED_IN = false;
+				USER_LOGGED_EMAIL = null;
+				USER_LOGGED_ID = null;
 				System.out.println();
 				System.out.println("========================================");
 				System.out.println("       You have been logged out.");
